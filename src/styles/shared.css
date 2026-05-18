@@ -1,0 +1,418 @@
+/* Shared theme so every page feels like one product */
+
+:root {
+  --app-bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface-soft: #f7f7f5;
+  --surface-alt: #ecebe7;
+  --border: #4a443d;
+  --border-soft: #b9b3aa;
+  --text: #2f2a24;
+  --muted: #6e665c;
+  --accent: #8b7355;
+  --accent-strong: #5a4a3d;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  --shadow-soft: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(139, 115, 85, 0.08), transparent 30%),
+    linear-gradient(180deg, #fbfaf7 0%, #f4f1ea 100%);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.sad-meals-container,
+.home-container,
+.menu-container,
+.delivery-container,
+.login-container {
+  background: transparent;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.stone-age-bg {
+  background: transparent;
+}
+
+.sad-header,
+.stone-age-header,
+.menu-header,
+.delivery-header,
+.login-header {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+  margin: 10px;
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.sad-header h1,
+.stone-age-header h1,
+.menu-header h1,
+.delivery-header h1,
+.login-header h1,
+.header-content h1 {
+  color: var(--text);
+  text-shadow: none;
+  letter-spacing: 1px;
+}
+
+.sad-header p,
+.stone-age-header p,
+.menu-header p,
+.delivery-header p,
+.login-header p {
+  color: var(--muted);
+}
+
+.terminal-bar,
+.billing-title,
+.foods-title,
+.sidebar-title,
+.error-header,
+.success-prompt-heading,
+.form-step-indicator {
+  background: linear-gradient(180deg, var(--surface-alt) 0%, #ddddda 100%);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.stone-nav,
+.confusing-nav,
+.category-selector,
+.popup-buttons,
+.success-button-container,
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.stone-nav,
+.confusing-nav {
+  padding: 14px 18px;
+  margin: 0 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.stone-btn,
+.confusing-nav button,
+.next-btn,
+.back-btn,
+.cta-btn,
+.add-btn,
+.order-btn,
+.checkout-btn,
+.submit-btn,
+.exec-btn,
+.popup-btn,
+.success-button-main,
+.success-button-secondary,
+.captcha-btn,
+.misleading-btn {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+  color: var(--text);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stone-btn:hover,
+.confusing-nav button:hover,
+.next-btn:hover,
+.back-btn:hover,
+.cta-btn:hover,
+.add-btn:hover,
+.order-btn:hover,
+.checkout-btn:hover,
+.submit-btn:hover,
+.exec-btn:hover,
+.popup-btn:hover,
+.success-button-main:hover,
+.success-button-secondary:hover,
+.captcha-btn:hover,
+.misleading-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  background: linear-gradient(180deg, #ffffff 0%, #efede8 100%);
+}
+
+.stone-btn:active,
+.confusing-nav button:active,
+.next-btn:active,
+.back-btn:active,
+.cta-btn:active,
+.add-btn:active,
+.order-btn:active,
+.checkout-btn:active,
+.submit-btn:active,
+.exec-btn:active,
+.popup-btn:active,
+.success-button-main:active,
+.success-button-secondary:active,
+.captcha-btn:active,
+.misleading-btn:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.home-main,
+.menu-main,
+.delivery-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 18px 34px;
+}
+
+.hero,
+.food-card,
+.menu-item,
+.delivery-form,
+.login-box,
+.captcha-box,
+.loading-container,
+.order-completed-card,
+.success,
+.billing-section,
+.cart-info,
+.about-section,
+.review-box,
+.option,
+.food-item,
+.error-section,
+.warning-box,
+.success-message,
+.sidebar-info,
+.sad-sidebar,
+.sad-content,
+.fake-ad,
+.footer-text,
+.loading-tips,
+.password-rules {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero,
+.food-card,
+.menu-item,
+.option,
+.food-item,
+.review-box,
+.cart-info,
+.about-section,
+.billing-section,
+.error-section,
+.warning-box,
+.success-message,
+.fake-ad,
+.loading-tips,
+.password-rules {
+  border-radius: 0;
+}
+
+.hero h2,
+.featured-items h2,
+.about-section h2,
+.menu-item h3,
+.delivery-info h3,
+.login-step h2,
+.captcha-box h3,
+.loading-container h2,
+.success-message h2,
+.sidebar-title,
+.foods-title,
+.billing-title,
+.error-header,
+.warning-text,
+.success-prompt-heading {
+  color: var(--text);
+}
+
+.hero p,
+.about-text,
+.item-desc,
+.item-price,
+.food-details p,
+.cart-info p,
+.review-box p,
+.option p,
+.error-message,
+.success-prompt-prompt p,
+.success-comment-text,
+.success-comment-label,
+.header-subtitle,
+.login-step,
+.password-rules li,
+.sidebar-info p,
+.footer-text,
+.loading-container p,
+.eta-text,
+.progress-text {
+  color: var(--muted);
+}
+
+.fake-ad {
+  border: 1px dashed var(--border);
+  padding: 14px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stone-footer,
+.footer-text {
+  background: linear-gradient(180deg, var(--surface-alt) 0%, #ddddda 100%);
+  border-top: 2px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  padding: 16px 20px;
+  margin-top: 24px;
+}
+
+.stone-footer p,
+.footer-text p {
+  margin: 4px 0;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.input-group input[type="text"]:focus,
+.input-group input[type="email"]:focus,
+.input-group input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(139, 115, 85, 0.12);
+}
+
+.sad-main {
+  gap: 12px;
+}
+
+.sad-sidebar {
+  width: 220px;
+  min-height: 600px;
+}
+
+.sad-content {
+  padding: 18px;
+}
+
+.foods-grid,
+.items-grid,
+.menu-grid,
+.options {
+  gap: 14px;
+}
+
+.notification-toast,
+.chaos-popup,
+.captcha-box,
+.fake-loading-overlay .loading-container {
+  border-radius: 0;
+}
+
+.success-button-secondary {
+  background: linear-gradient(180deg, #f5f5f5 0%, #e7e7e7 100%);
+}
+
+.success-button-main {
+  background: linear-gradient(180deg, #ece8df 0%, #ddd6c8 100%);
+}
+
+.success-button-container {
+  justify-content: flex-start;
+}
+
+.order-completed-overlay {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.order-completed-card .success {
+  border: 1px solid var(--border-soft);
+}
+
+.confusing-nav button,
+.stone-btn {
+  min-width: 110px;
+}
+
+.moving-btn {
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .sad-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .stone-nav,
+  .confusing-nav,
+  .category-selector,
+  .popup-buttons,
+  .success-button-container,
+  .action-buttons {
+    gap: 10px;
+  }
+
+  .stone-btn,
+  .confusing-nav button,
+  .next-btn,
+  .back-btn,
+  .cta-btn,
+  .add-btn,
+  .order-btn,
+  .checkout-btn,
+  .submit-btn,
+  .exec-btn,
+  .popup-btn,
+  .success-button-main,
+  .success-button-secondary,
+  .captcha-btn,
+  .misleading-btn {
+    width: 100%;
+  }
+}

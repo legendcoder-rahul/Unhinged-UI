@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import ChaosPopup from '../components/ChaosPopup'
 import ChaosNotifications from '../components/ChaosNotifications'
+import DecorativeElements from '../components/DecorativeElements'
 import FakeLoadingScreen from '../components/FakeLoadingScreen'
 import OrderCompletedPopup from '../components/OrderCompletedPopup'
 import './styles/delivery.css'
@@ -60,6 +61,7 @@ export default function Delivery({ setCurrentPage }) {
   return (
     <div className="delivery-container stone-age-bg">
       <ChaosNotifications />
+      <DecorativeElements />
       {showPopup && <ChaosPopup onClose={() => setShowPopup(false)} />}
       {showLoading && <FakeLoadingScreen />}
       {showOrderPopup && (

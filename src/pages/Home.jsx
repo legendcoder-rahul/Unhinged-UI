@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import ChaosPopup from '../components/ChaosPopup'
 import ChaosNotifications from '../components/ChaosNotifications'
+import DecorativeElements from '../components/DecorativeElements'
 import './styles/home.css'
 import './styles/chaos.css'
 
@@ -34,6 +35,7 @@ export default function Home({ setCurrentPage }) {
   return (
     <div className="home-container stone-age-bg">
       <ChaosNotifications />
+      <DecorativeElements />
       {showPopup && <ChaosPopup onClose={() => setShowPopup(false)} />}
 
       <header className="stone-age-header">
@@ -93,7 +95,6 @@ export default function Home({ setCurrentPage }) {
                 <div className="card-emoji">🍖</div>
                 <h3>{item.name}</h3>
                 <p className="price">₹{item.price}</p>
-                <button className="add-btn" onClick={() => setShowPopup(true)}>Add to Cart</button>
               </div>
             ))}
           </div>

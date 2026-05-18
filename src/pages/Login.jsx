@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import ChaosPopup from '../components/ChaosPopup'
+import DecorativeElements from '../components/DecorativeElements'
 import FakeLoadingScreen from '../components/FakeLoadingScreen'
 import ChaosCaptcha from '../components/ChaosCaptcha'
 import ChaosNotifications from '../components/ChaosNotifications'
@@ -84,6 +85,7 @@ const Login = ({ setCurrentPage }) => {
   return (
     <div className="login-container stone-age-bg">
       <ChaosNotifications />
+      <DecorativeElements />
       {showPopup && <ChaosPopup onClose={() => setShowPopup(false)} />}
       {showLoading && <FakeLoadingScreen />}
       {showCaptcha && <ChaosCaptcha onVerify={() => { setShowCaptcha(false); setFormStep(2); }} />}

@@ -1,0 +1,108 @@
+.page-loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: screenFlicker 0.1s infinite;
+}
+
+@keyframes screenFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+}
+
+.loader-box {
+  text-align: center;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+  border: 3px dashed #00ff00;
+  padding: 40px 60px;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 0 20px #00ff0055, inset 0 0 10px rgba(0, 255, 0, 0.1);
+  animation: boxPulse 1s infinite;
+}
+
+@keyframes boxPulse {
+  0%, 100% { box-shadow: 0 0 20px #00ff0055, inset 0 0 10px rgba(0, 255, 0, 0.1); }
+  50% { box-shadow: 0 0 30px #00ff0088, inset 0 0 15px rgba(0, 255, 0, 0.2); }
+}
+
+.spinner-text {
+  font-size: 3em;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-message {
+  color: #00ff00;
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px #00ff00;
+  animation: blink 0.6s infinite;
+}
+
+@keyframes blink {
+  0%, 49%, 100% { opacity: 1; }
+  50%, 99% { opacity: 0.6; }
+}
+
+.loader-bar {
+  width: 300px;
+  height: 20px;
+  background: #333;
+  border: 2px solid #00ff00;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-progress {
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #00ff00, transparent);
+  animation: progressMove 1.5s infinite;
+}
+
+@keyframes progressMove {
+  0% { width: 0%; }
+  50% { width: 87%; }
+  100% { width: 87%; }
+}
+
+.loader-details {
+  color: #888;
+  font-size: 0.85em;
+  font-family: 'Courier New', monospace;
+  margin-top: 20px;
+  word-spacing: 8px;
+}
+
+/* RETRO SCANLINES */
+.page-loader-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 255, 0, 0.02) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1;
+}

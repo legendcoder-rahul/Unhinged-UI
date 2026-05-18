@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import ChaosPopup from '../components/ChaosPopup'
 import ChaosNotifications from '../components/ChaosNotifications'
+import DecorativeElements from '../components/DecorativeElements'
 import './styles/menu.css'
 import './styles/chaos.css'
 
@@ -58,6 +59,7 @@ export default function Menu({ setCurrentPage }) {
   return (
     <div className="menu-container stone-age-bg">
       <ChaosNotifications />
+      <DecorativeElements />
       {showPopup && <ChaosPopup onClose={() => setShowPopup(false)} />}
 
       <header className="menu-header">

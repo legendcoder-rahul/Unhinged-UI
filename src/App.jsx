@@ -1,40 +1,35 @@
-import React, { useState, useEffect } from 'react'
-import SadMealsLanding from './pages/SadMealsLanding'
-import Home from './pages/Home'
-import Menu from './pages/Menu'
-import Delivery from './pages/Delivery'
-import Login from './pages/Login'
-import FakeNavBar from './components/FakeNavBar'
-import PageLoader from './components/PageLoader'
-import './styles/shared.css'
+import { Routes, Route } from 'react-router-dom';
+import Home from './pages/Home/Home';
+import Cart from './pages/Cart/Cart';
+import Checkout from './pages/Checkout/Checkout';
+
+// Chaos Imports
+import CookieConsent from './components/Chaos/CookieConsent';
+import FakeNotification from './components/Chaos/FakeNotification';
+import VirusWarning from './components/Chaos/VirusWarning';
+import TsunamiWave from './components/Chaos/TsunamiWave';
+import { useRageCursor, useFakeNotifications, useTsunami } from './hooks/useChaos';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('landing')
-  const [isLoading, setIsLoading] = useState(false)
-  const [prevPage, setPrevPage] = useState('landing')
-
-  const handlePageChange = (newPage) => {
-    if (newPage !== currentPage) {
-      setPrevPage(currentPage)
-      setIsLoading(true)
-      setTimeout(() => {
-        setCurrentPage(newPage)
-        setIsLoading(false)
-      }, 1200)
-    }
-  }
+  useRageCursor();
+  const notif = useFakeNotifications();
+  const { active: tsunamiActive } = useTsunami();
 
   return (
-    <div>
-      <FakeNavBar />
-      <PageLoader isLoading={isLoading} page={currentPage} />
-      {currentPage === 'landing' && <SadMealsLanding setCurrentPage={handlePageChange} />}
-      {currentPage === 'login' && <Login setCurrentPage={handlePageChange} />}
-      {currentPage === 'home' && <Home setCurrentPage={handlePageChange} />}
-      {currentPage === 'menu' && <Menu setCurrentPage={handlePageChange} />}
-      {currentPage === 'delivery' && <Delivery setCurrentPage={handlePageChange} />}
-    </div>
-  )
+    <>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+      </Routes>
+      
+      {/* Global Chaos Elements */}
+      <CookieConsent />
+      <FakeNotification message={notif} />
+      <VirusWarning />
+      <TsunamiWave active={tsunamiActive} />
+    </>
+  );
 }
 
-export default App
+export default App;
